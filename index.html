@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BJJ Round Timer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Logo -->
+        <div class="logo">
+            <img src="ohm-logo.png" alt="Ohm Jiu Jitsu">
+        </div>
+
+        <!-- Clock Display -->
+        <div class="current-time" id="currentTime"></div>
+
+        <!-- Timer Display -->
+        <div class="timer-display">
+            <div class="timer-label" id="timerLabel">READY</div>
+            <div class="timer-value" id="timerValue">00:00</div>
+            <div class="round-info" id="roundInfo">Round 0 of 0</div>
+            <div class="tagline">Embrace Struggle. Pursue Growth.</div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="btn btn-primary" id="startBtn" onclick="startTimer()">START</button>
+            <button class="btn btn-secondary" id="pauseBtn" onclick="pauseTimer()" disabled>PAUSE</button>
+            <button class="btn btn-secondary" id="resetBtn" onclick="resetTimer()">RESET</button>
+        </div>
+
+        <!-- Settings Panel -->
+        <div class="settings-panel" id="settingsPanel">
+            <h2>Timer Settings</h2>
+
+            <div class="presets">
+                <div class="presets-header">
+                    <h3>Presets</h3>
+                    <button class="preset-mode-toggle" id="presetModeToggle" onclick="togglePresetEditMode()">edit</button>
+                </div>
+                <div class="preset-item">
+                    <button class="preset-btn" onclick="loadPreset('sparring')">
+                        <span class="preset-name" id="preset-sparring-name">Sparring</span>
+                        <span class="preset-details" id="preset-sparring-label">5min/1min x 5</span>
+                    </button>
+                    <button class="preset-item-edit" onclick="editPreset('sparring')" style="display: none;">edit</button>
+                </div>
+                <div class="preset-item">
+                    <button class="preset-btn" onclick="loadPreset('drilling')">
+                        <span class="preset-name" id="preset-drilling-name">Drilling</span>
+                        <span class="preset-details" id="preset-drilling-label">3min/30s x 6</span>
+                    </button>
+                    <button class="preset-item-edit" onclick="editPreset('drilling')" style="display: none;">edit</button>
+                </div>
+                <div class="preset-item">
+                    <button class="preset-btn" onclick="loadPreset('competition')">
+                        <span class="preset-name" id="preset-competition-name">Competition</span>
+                        <span class="preset-details" id="preset-competition-label">10min/2min x 3</span>
+                    </button>
+                    <button class="preset-item-edit" onclick="editPreset('competition')" style="display: none;">edit</button>
+                </div>
+                <div class="preset-item">
+                    <button class="preset-btn" onclick="loadPreset('warmup')">
+                        <span class="preset-name" id="preset-warmup-name">Warm-up</span>
+                        <span class="preset-details" id="preset-warmup-label">2min/30s x 4</span>
+                    </button>
+                    <button class="preset-item-edit" onclick="editPreset('warmup')" style="display: none;">edit</button>
+                </div>
+            </div>
+
+            <div class="preset-editor" id="presetEditor" style="display: none;">
+                <h3>Edit Preset</h3>
+                <div class="setting-row">
+                    <label for="editPresetDisplayName">Preset Name:</label>
+                    <input type="text" id="editPresetDisplayName" maxlength="30" value="">
+                </div>
+                <div class="setting-row">
+                    <label for="editRoundMinutes">Round Duration (minutes):</label>
+                    <input type="number" id="editRoundMinutes" min="1" max="60" value="5">
+                </div>
+                <div class="setting-row">
+                    <label for="editRestMinutes">Rest Duration (seconds):</label>
+                    <input type="number" id="editRestMinutes" min="0" max="300" value="60">
+                </div>
+                <div class="setting-row">
+                    <label for="editTotalRounds">Number of Rounds:</label>
+                    <input type="number" id="editTotalRounds" min="1" max="20" value="5">
+                </div>
+                <div class="preset-editor-buttons">
+                    <button class="btn btn-primary" onclick="savePresetEdit()">Save Preset</button>
+                    <button class="btn btn-secondary" onclick="cancelPresetEdit()">Cancel</button>
+                </div>
+            </div>
+
+            <div class="custom-settings">
+                <h3>Custom Settings</h3>
+                <div class="setting-row">
+                    <label for="roundMinutes">Round Duration (minutes):</label>
+                    <input type="number" id="roundMinutes" min="1" max="60" value="5">
+                </div>
+                <div class="setting-row">
+                    <label for="restMinutes">Rest Duration (seconds):</label>
+                    <input type="number" id="restMinutes" min="0" max="300" value="60">
+                </div>
+                <div class="setting-row">
+                    <label for="totalRounds">Number of Rounds:</label>
+                    <input type="number" id="totalRounds" min="1" max="20" value="5">
+                </div>
+                <div class="setting-row">
+                    <label for="soundEnabled">Sound Alerts:</label>
+                    <input type="checkbox" id="soundEnabled" checked>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toggle Settings Button -->
+        <button class="settings-toggle" id="settingsToggle" onclick="toggleSettings()">⚙️ SETTINGS</button>
+
+        <!-- Fullscreen Button -->
+        <button class="fullscreen-toggle" id="fullscreenToggle" onclick="toggleFullscreen()">⛶ FULLSCREEN</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
